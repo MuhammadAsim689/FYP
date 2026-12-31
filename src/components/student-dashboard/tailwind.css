@@ -1,0 +1,37 @@
+/* Tailwind for the Student Dashboard only.
+   - No Tailwind reset ("preflight"), so the styles of every other page stay as they are.
+   - Classes are generated only for the files in this folder and StudentOverview.jsx.
+   - Utilities are not put in a layer, so they win over the app's plain element styles (button, h2, a, td ...). */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" source(none);
+@source "./";
+@source "../dashboard/StudentOverview.jsx";
+
+/* the same fonts as the rest of the app: Inter for text, Plus Jakarta Sans for headings and big numbers */
+.sd-root,
+.sd-root * {
+    font-family: var(--sans);
+}
+
+.sd-root h1,
+.sd-root h2,
+.sd-root h3,
+.sd-root .sd-display {
+    font-family: var(--display);
+    letter-spacing: -0.015em;
+}
+
+.sd-root {
+    background:
+        radial-gradient(1100px 420px at 85% -120px, rgba(8, 145, 178, 0.08), transparent 70%),
+        var(--canvas);
+}
+
+/* same sidebar as the other pages */
+.sd-sidebar {
+    background:
+        radial-gradient(260px 220px at 100% 100%, rgba(8, 145, 178, 0.28), transparent 70%),
+        radial-gradient(220px 160px at 0% 0%, rgba(245, 165, 36, 0.10), transparent 70%),
+        linear-gradient(180deg, var(--side) 0%, var(--side-2) 100%);
+    box-shadow: 1px 0 0 rgba(255, 255, 255, 0.04), 8px 0 30px -18px rgba(11, 39, 51, 0.6);
+}

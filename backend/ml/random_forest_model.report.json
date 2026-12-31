@@ -1,0 +1,44 @@
+{
+  "params": {
+    "n_estimators": 300,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "threshold": 0.6,
+  "grouped_cv": {
+    "auc": 0.9085,
+    "logloss": 0.4746,
+    "accuracy": 0.8292,
+    "precision": 0.8316,
+    "recall": 0.5985,
+    "f1": 0.6961
+  },
+  "evaluation_holdout": {
+    "auc": 0.903,
+    "logloss": 0.4765,
+    "accuracy": 0.835,
+    "precision": 0.8,
+    "recall": 0.6606,
+    "f1": 0.7236
+  },
+  "rows": 5000,
+  "monotone": {
+    "lowers_risk": [
+      "previous_cgpa",
+      "attendance_percentage",
+      "assignment_average",
+      "quiz_average",
+      "midterm_marks",
+      "lab_assignment_average",
+      "lab_mid_average",
+      "study_hours_per_day",
+      "lms_logins_per_week",
+      "sleep_hours"
+    ],
+    "raises_risk": [
+      "previous_backlogs",
+      "social_media_hours"
+    ]
+  }
+}

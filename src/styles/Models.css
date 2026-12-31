@@ -1,0 +1,263 @@
+/* Admin: Model Evaluation & Selection, Model Feedback */
+
+.models-eyebrow {
+    color: var(--ink-3);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 4px;
+}
+
+.models-note {
+    color: var(--ink-3);
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 10px 0 0;
+}
+
+.active-model-card h2 {
+    color: var(--ink);
+    font-size: 32px;
+    margin: 0 0 4px;
+}
+
+.active-model-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.active-model-pick label {
+    display: block;
+    color: var(--ink-3);
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.active-model-pick select,
+.models-filters select {
+    min-width: 200px;
+}
+
+.models-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.models-toolbar h2 {
+    margin: 0;
+    color: var(--ink);
+}
+
+.models-filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.models-filters select {
+    min-width: 150px;
+}
+
+.models-table small {
+    color: var(--ink-3);
+}
+
+.models-table tr.row-active {
+    background: var(--accent-bg);
+}
+
+.models-table td.best {
+    color: var(--good);
+    font-weight: 700;
+}
+
+.models-actions {
+    white-space: nowrap;
+}
+
+.models-actions button {
+    margin-left: 8px;
+}
+
+.models-comment {
+    max-width: 280px;
+}
+
+.models-empty {
+    text-align: center;
+    color: var(--ink-3);
+    padding: 24px;
+}
+
+.chip {
+    display: inline-block;
+    border-radius: var(--radius);
+    padding: 3px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--inset);
+    color: var(--ink-2);
+}
+
+.chip-active,
+.chip.verdict-correct {
+    background: var(--good-bg);
+    color: var(--good);
+}
+
+.chip-off,
+.chip.verdict-incorrect {
+    background: var(--bad-bg);
+    color: var(--bad);
+}
+
+.chip.verdict-other {
+    background: var(--accent-bg);
+    color: var(--accent);
+}
+
+.comment-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.comment-list li {
+    border-left: 3px solid var(--accent);
+    background: var(--inset);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    margin-bottom: 10px;
+}
+
+.comment-list p {
+    color: var(--ink);
+    margin: 0 0 4px;
+}
+
+.comment-list small {
+    color: var(--ink-3);
+}
+
+.card > h2 {
+    color: var(--ink);
+    margin: 0 0 12px;
+}
+
+.card > p {
+    color: var(--ink-2);
+}
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 18px;
+    color: var(--ink-2);
+    font-size: 14px;
+}
+
+.chart-legend i {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    margin-right: 8px;
+    vertical-align: -1px;
+}
+
+.chart-groups {
+    position: relative;
+}
+
+.chart-group {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.chart-group-title {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.chart-plot {
+    position: relative;
+    padding: 4px 0;
+}
+
+.chart-grid {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+}
+
+.chart-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0;
+}
+
+.chart-bar {
+    height: 24px;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    min-width: 4px;
+    transition: width 0.4s ease;
+}
+
+.chart-value {
+    color: var(--ink-2);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.chart-value.top {
+    color: var(--good);
+}
+
+.chart-axis {
+    position: relative;
+    height: 18px;
+    margin-left: 126px;
+    color: var(--ink-3);
+    font-size: 12px;
+}
+
+.chart-axis span {
+    position: absolute;
+    transform: translateX(-50%);
+}
+
+.chart-axis span:first-child {
+    transform: none;
+}
+
+.chart-axis span:last-child {
+    transform: translateX(-100%);
+}
+
+@media (max-width: 600px) {
+    .chart-group {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .chart-axis {
+        margin-left: 0;
+    }
+}

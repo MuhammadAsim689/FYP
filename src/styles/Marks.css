@@ -1,0 +1,87 @@
+.grade-badge {
+    padding: 7px 14px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.grade-a {
+    background: var(--good-bg);
+    color: var(--good);
+}
+
+.grade-b {
+    background: var(--accent-bg);
+    color: var(--accent);
+}
+
+.grade-c {
+    background: var(--warn-bg);
+    color: var(--warn);
+}
+
+.grade-d {
+    background: var(--warn-bg);
+    color: var(--warn);
+}
+
+.grade-f {
+    background: var(--bad-bg);
+    color: var(--bad);
+}
+
+.add-marks-form h2,
+.marks-table h2 {
+    color: var(--ink);
+    margin-bottom: 15px;
+}
+
+.bulk-step {
+    margin: 16px 0 6px;
+    font-size: 13px;
+    color: var(--ink-3);
+}
+
+.bulk-select {
+    min-width: 260px;
+}
+
+.bulk-number {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.bulk-number .btn-filter:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.bulk-kinds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.bulk-kinds .btn-filter.active-kind {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.bulk-table {
+    margin-top: 6px;
+}
+
+.bulk-mark {
+    width: 110px;
+}
+
+.bulk-mark.invalid {
+    border-color: var(--bad-solid);
+}
+
+.bulk-submit {
+    margin-top: 16px;
+}

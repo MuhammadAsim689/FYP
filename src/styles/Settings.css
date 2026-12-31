@@ -1,0 +1,40 @@
+.settings-card {
+    max-width: 560px;
+}
+
+.settings-account {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 10px 16px;
+    margin: 0;
+}
+
+.settings-account dt {
+    color: var(--ink-3);
+}
+
+.settings-account dd {
+    margin: 0;
+    color: var(--ink);
+}
+
+.settings-role {
+    text-transform: capitalize;
+}
+
+.settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.settings-form label {
+    color: var(--ink-3);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.settings-form .btn-primary {
+    align-self: flex-start;
+    margin-top: 14px;
+}

@@ -1,0 +1,20 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0
+alembic>=1.13
+pydantic>=2.7
+email-validator>=2.1
+python-dotenv>=1.0
+PyJWT>=2.8
+bcrypt>=4.1
+psycopg[binary]>=3.1
+joblib>=1.4
+numpy>=1.26
+pandas>=2.2
+# The model was pickled with scikit-learn 1.6.1 - newer versions cannot load it
+scikit-learn==1.6.1
+# Pinned: the model's pickled booster only loads with xgboost 2.1.x
+xgboost==2.1.4
+# Attendance spreadsheet import / template
+openpyxl>=3.1
+python-multipart>=0.0.9

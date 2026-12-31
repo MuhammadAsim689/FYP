@@ -1,0 +1,27 @@
+.attendance-status {
+    padding: 7px 13px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.attendance-status.good {
+    background: var(--good-bg);
+    color: var(--good);
+}
+
+.attendance-status.warning {
+    background: var(--warn-bg);
+    color: var(--warn);
+}
+
+.attendance-status.short {
+    background: var(--bad-bg);
+    color: var(--bad);
+}
+
+.add-attendance-form h2,
+.attendance-table h2 {
+    color: var(--ink);
+    margin-bottom: 15px;
+}

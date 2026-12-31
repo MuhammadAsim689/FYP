@@ -1,0 +1,1494 @@
+/* ---------- Live table search ---------- */
+
+.table-search {
+    position: relative;
+    max-width: 440px;
+    margin: 0 0 16px;
+}
+
+.table-search input {
+    width: 100%;
+    padding-right: 34px;
+}
+
+.table-search-clear {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0 7px;
+    border: none;
+    background: transparent;
+    color: var(--ink-3);
+}
+
+/* ---------- Modal ---------- */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 28, 32, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-card {
+    width: 100%;
+    max-width: 640px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px 26px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 24px 60px rgba(12, 28, 32, 0.25);
+    animation: modal-in 0.16s ease-out;
+}
+
+.modal-card h2 {
+    margin: 0 0 4px;
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 20px;
+}
+
+.modal-sub {
+    color: var(--ink-3);
+    margin: 0 0 20px;
+    font-size: 14px;
+}
+
+.modal-close {
+    float: right;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+    color: var(--ink-3);
+}
+
+/* ---------- Survey sliders ---------- */
+
+.survey-field {
+    margin-bottom: 18px;
+}
+
+.survey-field label {
+    display: flex;
+    justify-content: space-between;
+    color: var(--ink-2);
+    margin-bottom: 6px;
+}
+
+.survey-field label strong {
+    color: var(--ink);
+}
+
+.survey-field input[type="range"] {
+    width: 100%;
+    padding: 0;
+    accent-color: var(--accent);
+}
+
+.survey-field select {
+    width: 100%;
+}
+
+.survey-total {
+    background: var(--inset);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    color: var(--ink-2);
+}
+
+.survey-total.over {
+    color: var(--bad);
+    border: 1px solid var(--bad-solid);
+}
+
+.survey-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.survey-error {
+    color: var(--bad);
+    margin: 0 0 12px;
+}
+
+.survey-ok {
+    color: var(--good);
+    margin: 0 0 12px;
+}
+
+/* ---------- Banners & notes ---------- */
+
+.alert-banner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding: 18px 22px;
+    border: 1px solid var(--bad-line);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(100deg, var(--bad-bg) 0%, var(--surface) 85%);
+    box-shadow: var(--shadow-sm);
+    color: var(--bad);
+    animation: rise-in 0.35s ease both;
+}
+
+.alert-banner.ok {
+    border-color: var(--good-line);
+    background: linear-gradient(100deg, var(--good-bg) 0%, var(--surface) 85%);
+    color: var(--good);
+}
+
+.alert-banner strong {
+    display: block;
+    color: inherit;
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.alert-banner p {
+    margin-top: 1px;
+    color: var(--ink-2);
+    font-size: 13.5px;
+}
+
+.alert-banner-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--bad-solid);
+    box-shadow: 0 8px 16px -6px rgba(229, 72, 77, 0.55);
+    color: #fff;
+    font-size: 21px;
+}
+
+.alert-banner.ok .alert-banner-icon {
+    background: var(--good-solid);
+    box-shadow: 0 8px 16px -6px rgba(34, 165, 90, 0.55);
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.btn-filter.active {
+    background: var(--bad-bg);
+    border-color: var(--bad-solid);
+    color: var(--bad);
+}
+
+.btn-link {
+    border: none;
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+    padding: 0;
+    font-size: 14px;
+}
+
+.credential-box {
+    background: var(--good-bg);
+    border: 1px solid var(--good-line);
+    color: var(--good);
+    border-radius: var(--radius-lg);
+    padding: 14px 18px;
+    margin-bottom: 20px;
+}
+
+.credential-box code {
+    background: var(--inset);
+    padding: 3px 8px;
+    border-radius: var(--radius);
+    color: var(--ink);
+    user-select: all;
+}
+
+.not-held {
+    color: var(--ink-3);
+    font-style: italic;
+}
+
+.mark-field {
+    margin-bottom: 4px;
+}
+
+.mark-field .not-conducted {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-3);
+    font-size: 13px;
+    margin: 4px 0 12px;
+}
+
+.mark-field .not-conducted input {
+    width: auto;
+    margin: 0;
+}
+
+.explain-note {
+    color: var(--ink-3);
+    font-size: 13px;
+    font-style: italic;
+    margin: 0 0 8px;
+}
+
+.stage-note {
+    margin: 14px 0 0;
+    padding: 10px 14px;
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius);
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.action-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.action-items li {
+    padding: 9px 0 9px 20px;
+    border-bottom: 1px solid var(--line);
+    background: radial-gradient(circle at 5px 19px, var(--bad-solid) 3px, transparent 3.5px);
+    color: var(--ink);
+    line-height: 1.5;
+}
+
+.action-items.ok li {
+    background: radial-gradient(circle at 5px 19px, var(--good-solid) 3px, transparent 3.5px);
+}
+
+.toolbar .table-search {
+    flex: 1 1 320px;
+    margin-bottom: 12px;
+}
+
+/* ---- prediction feedback (teachers) ---- */
+
+.feedback-box {
+    border-top: 1px solid var(--line);
+    margin-top: 26px;
+    padding-top: 20px;
+}
+
+.feedback-box h3 {
+    color: var(--ink);
+    margin: 0 0 6px;
+}
+
+.feedback-sub,
+.feedback-footnote,
+.feedback-derived {
+    color: var(--ink-3);
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 12px;
+}
+
+.feedback-footnote {
+    margin: 12px 0 0;
+}
+
+.feedback-derived {
+    color: var(--accent);
+}
+
+.feedback-options {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.feedback-option {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--inset);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    cursor: pointer;
+}
+
+.feedback-option.selected {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+}
+
+.feedback-option input {
+    width: auto;
+    margin: 4px 0 0;
+}
+
+.feedback-option strong {
+    display: block;
+    color: var(--ink);
+    font-size: 14px;
+}
+
+.feedback-option em {
+    display: block;
+    color: var(--ink-3);
+    font-style: normal;
+    font-size: 12px;
+}
+
+.feedback-field {
+    margin-bottom: 12px;
+}
+
+.feedback-field label {
+    display: block;
+    color: var(--ink-2);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.feedback-field select,
+.feedback-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+.feedback-count {
+    display: block;
+    text-align: right;
+    color: var(--ink-3);
+    font-size: 12px;
+}
+
+/* ---- behavioural profile reminder (students) ---- */
+
+.profile-reminder {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: min(340px, calc(100vw - 48px));
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    box-shadow: 0 12px 32px rgba(16, 30, 28, 0.16);
+    z-index: 900;
+}
+
+.profile-reminder h3 {
+    color: var(--ink);
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.profile-reminder p {
+    color: var(--ink-2);
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 14px;
+}
+
+.profile-reminder .reminder-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.profile-status {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.profile-status.done {
+    background: var(--good-bg);
+    color: var(--good);
+}
+
+.profile-status.todo {
+    background: var(--warn-bg);
+    color: var(--warn);
+}
+
+.survey-field input[type="number"] {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ---- admin: new student's courses ---- */
+
+.course-picker {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    margin-bottom: 12px;
+}
+
+.course-picker label {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 6px 0;
+    color: var(--ink);
+}
+
+.course-picker input[type="checkbox"] {
+    width: auto;
+    margin: 4px 0 0;
+}
+
+.course-picker small {
+    display: block;
+    color: var(--ink-3);
+}
+
+.course-picker small.warn,
+.warn-text {
+    color: var(--warn);
+}
+
+.created-panel {
+    background: var(--good-bg);
+    border: 1px solid var(--good-line);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    margin-bottom: 22px;
+    color: var(--ink);
+}
+
+.created-panel ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+}
+
+.created-warning {
+    background: var(--warn-bg);
+    border-left: 3px solid var(--warn-solid);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    margin-top: 12px;
+}
+
+.created-warning .assign-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+/* ---- student what-if simulator ---- */
+
+.whatif-form {
+    margin-top: 22px;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+}
+
+.whatif-form h3 {
+    color: var(--ink);
+    margin: 0 0 6px;
+}
+
+.whatif-form fieldset {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    margin: 0 0 16px;
+    padding: 8px 18px 16px;
+    background: linear-gradient(180deg, var(--hover), var(--surface) 60%);
+}
+
+.whatif-form legend {
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.whatif-now {
+    display: block;
+    color: var(--ink-3);
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.whatif-actions {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
+.whatif-compare {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    gap: 12px;
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.whatif-compare > div {
+    flex: 1;
+    padding: 18px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(180deg, var(--hover), var(--surface));
+}
+
+.whatif-compare > div:last-child {
+    border-color: var(--accent-line);
+    background: linear-gradient(180deg, var(--accent-bg), var(--surface));
+}
+
+.whatif-compare span {
+    display: block;
+    color: var(--ink-3);
+    font-size: 13px;
+}
+
+.whatif-compare strong {
+    display: block;
+    margin: 4px 0 8px;
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+.whatif-compare .risk-badge {
+    display: inline-block;
+}
+
+.whatif-compare .whatif-arrow {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    align-self: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--accent-grad);
+    box-shadow: 0 8px 16px -6px rgba(14, 116, 144, 0.6);
+    color: #fff;
+    font-size: 20px;
+}
+
+.whatif-verdict {
+    padding: 11px 16px;
+    border-radius: 12px;
+    background: var(--inset);
+    color: var(--ink-2);
+    font-weight: 650;
+}
+
+.whatif-verdict.good {
+    background: var(--good-bg);
+    color: var(--good);
+}
+
+.whatif-verdict.bad {
+    background: var(--bad-bg);
+    color: var(--bad);
+}
+
+.simulation-card {
+    margin-top: 22px;
+}
+
+/* what-if: changed fields, the running comparison and the side-by-side table */
+.whatif-changed input {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+}
+
+.whatif-now strong {
+    color: var(--accent);
+}
+
+.whatif-limit {
+    color: var(--bad);
+}
+
+.whatif-live {
+    position: sticky;
+    bottom: 12px;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(8px);
+    color: var(--ink-2);
+}
+
+.whatif-live em {
+    font-style: normal;
+}
+
+.whatif-live button {
+    margin: 0;
+}
+
+.whatif-table {
+    overflow-x: auto;
+}
+
+.whatif-table td:first-child {
+    white-space: normal;
+}
+
+/* ---- admin: enrol an existing student ---- */
+
+.enrolment-box {
+    border-top: 1px solid var(--line);
+    margin-top: 24px;
+    padding-top: 18px;
+}
+
+.enrolment-box h3 {
+    color: var(--ink);
+    margin: 0 0 10px;
+}
+
+.enrolment-box label {
+    display: block;
+    margin: 14px 0 6px;
+}
+
+.enrolment-list {
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+}
+
+.enrolment-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--inset);
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    color: var(--ink);
+}
+
+.enrolment-list small,
+.enrolment-box small {
+    display: block;
+    color: var(--ink-3);
+}
+
+.enrolment-list small.warn {
+    color: var(--warn);
+}
+
+.enrolment-box .assign-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.enrolment-box select {
+    flex: 1;
+    min-width: 220px;
+}
+
+/* the global `form` rule makes every form a two-column grid; the simulator wants plain stacked blocks */
+
+.whatif-form {
+    display: block;
+}
+
+.subject-picker label {
+    display: block;
+    color: var(--ink);
+    margin-bottom: 8px;
+}
+
+.subject-picker select {
+    width: 100%;
+}
+
+/* ---- sidebar Alerts + alerts page ---- */
+
+.nav-badge {
+    display: inline-block;
+    min-width: 22px;
+    margin-left: 8px;
+    padding: 1px 7px;
+    border-radius: var(--radius-pill);
+    background: var(--bad-solid);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+}
+
+.alert-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+    gap: 18px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.alert-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px 22px 18px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s, box-shadow 0.18s;
+    animation: rise-in 0.4s ease both;
+}
+
+.alert-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 5px;
+    background: linear-gradient(180deg, var(--bad-solid), #ff8a80);
+}
+
+.alert-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.alert-item-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.alert-item-title {
+    min-width: 0;
+}
+
+.alert-item h3 {
+    margin: 0 0 1px;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.alert-item-sub {
+    margin: 0 0 8px;
+    color: var(--ink-3);
+    font-size: 13px;
+}
+
+.alert-item-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 0;
+    padding: 11px 14px;
+    border: 1px solid var(--bad-line);
+    border-radius: 12px;
+    background: var(--bad-bg);
+    color: var(--bad);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.alert-item-message .bi {
+    margin-top: 1px;
+    font-size: 15px;
+}
+
+.alert-steps-title {
+    margin: 2px 0 -4px;
+    color: var(--ink-3);
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.alert-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.alert-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--hover);
+}
+
+.alert-step-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-size: 15px;
+}
+
+.alert-steps strong {
+    display: block;
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.alert-steps p {
+    color: var(--ink-2);
+    font-size: 12.5px;
+    line-height: 1.45;
+}
+
+.alert-item-foot {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    color: var(--ink-3);
+    font-size: 12px;
+}
+
+/* ---- add marks: individual quiz / assignment marks ---- */
+
+.mark-list select {
+    width: 100%;
+}
+
+.mark-list-inputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.mark-list-inputs label {
+    font-size: 13px;
+    color: var(--ink-2);
+}
+
+.mark-add {
+    margin-top: 12px;
+}
+
+.mark-average {
+    display: block;
+    margin-top: 8px;
+    color: var(--good);
+}
+
+.count-note {
+    color: var(--ink-3);
+    font-size: 11px;
+}
+
+/* ---------- Table paging ---------- */
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    color: var(--ink-3);
+    font-size: 14px;
+}
+
+.pagination div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pagination button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+/* ---------- Record filters (attendance, marks) ---------- */
+
+.record-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.record-filters .table-search {
+    flex: 1 1 280px;
+    margin: 0;
+}
+
+/* ---------- Marks entry tabs ---------- */
+
+.entry-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.entry-tabs button {
+    margin-bottom: -1px;
+    padding: 6px 0 9px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink-3);
+}
+
+.entry-tabs button.active {
+    border-bottom-color: var(--accent);
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* Links that look like buttons */
+
+a.btn-primary,
+a.link-btn {
+    display: inline-block;
+    text-decoration: none;
+}
+
+/* ---------- Table row buttons ---------- */
+
+.row-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.row-actions button {
+    margin: 0;
+    padding: 8px 16px;
+    white-space: nowrap;
+}
+
+.page-header.with-action {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+/* ---------- Edit pop-ups ---------- */
+
+.modal-card.form-modal {
+    max-width: 760px;
+}
+
+.modal-card.form-modal.wide {
+    max-width: 1040px;
+}
+
+.modal-card.form-modal h2 {
+    color: var(--ink);
+    margin-bottom: 18px;
+}
+
+.form-modal .modal-sub {
+    margin-top: -10px;
+}
+
+.form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+/* the global `form button` rule stretches buttons across the form grid */
+
+.form-actions button {
+    margin-top: 0;
+}
+
+.form-actions .save-btn {
+    min-width: 200px;
+}
+
+/* ---------- Course drop-down with checkboxes ---------- */
+
+.course-dropdown {
+    min-width: 0;
+}
+
+.course-dropdown .course-dropdown-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    padding: 7px 10px;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.course-dropdown-panel {
+    margin-top: 6px;
+    background: var(--inset);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 10px;
+}
+
+.course-dropdown-list {
+    max-height: 240px;
+    overflow-y: auto;
+    margin-top: 8px;
+}
+
+.course-dropdown-list h4 {
+    color: var(--ink-3);
+    font-size: 12px;
+    text-transform: uppercase;
+    margin: 8px 0 4px;
+}
+
+.course-dropdown-list label {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 0;
+    padding: 7px 4px;
+    color: var(--ink);
+    cursor: pointer;
+    border-radius: var(--radius);
+}
+
+.course-dropdown-list label:hover {
+    background: var(--surface);
+}
+
+.course-dropdown-list input[type="checkbox"] {
+    width: auto;
+    margin-top: 4px;
+}
+
+.course-dropdown-list small {
+    display: block;
+    color: var(--ink-3);
+}
+
+.course-dropdown-list small.warn {
+    color: var(--warn);
+}
+
+.course-dropdown-list p {
+    color: var(--ink-3);
+    padding: 8px 4px;
+}
+
+.course-chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.course-chips li {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px 2px 9px;
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius);
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-size: 12.5px;
+}
+
+.course-chips button {
+    margin: 0;
+    padding: 0 5px;
+    border: none;
+    background: transparent;
+    color: var(--accent);
+}
+
+/* ---------- Bulk upload ---------- */
+
+.import-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin: 12px 0;
+}
+
+.import-file,
+.import-note,
+.import-summary {
+    color: var(--ink-2);
+}
+
+.import-note {
+    margin: 6px 0 12px;
+    font-size: 14px;
+}
+
+.import-panel label.import-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    color: var(--ink-2);
+}
+
+.import-filter input {
+    width: auto;
+}
+
+.import-table {
+    overflow-x: auto;
+}
+
+.import-table td {
+    font-size: 14px;
+    vertical-align: top;
+}
+
+.import-badge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--inset);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.import-badge.create {
+    background: var(--good-bg);
+    color: var(--good);
+}
+
+.import-badge.update {
+    background: var(--accent-bg);
+    color: var(--accent);
+}
+
+.import-badge.error {
+    background: var(--bad-bg);
+    color: var(--bad);
+}
+
+.import-error {
+    color: var(--bad);
+}
+
+.import-panel .import-save {
+    margin-top: 16px;
+}
+
+label.bulk-step {
+    display: block;
+}
+
+/* ---------- Wide tables scroll inside their card, not the whole page ---------- */
+
+.students-table,
+.teachers-table,
+.courses-table,
+.attendance-table,
+.marks-table,
+.student-report-table,
+.placement-table {
+    overflow-x: auto;
+}
+
+/* the Teachers page has no .card wrappers, so its table and form carry the panel themselves */
+.teachers-table,
+.add-teacher-form {
+    margin-bottom: 20px;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+}
+
+.modal-card .add-teacher-form {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+/* ---------- Form headings ---------- */
+
+.add-student-form h2,
+.add-teacher-form h2,
+.add-course-form h2 {
+    color: var(--ink);
+    margin-bottom: 15px;
+}
+
+/* ---------- Shared polish ---------- */
+@keyframes modal-in {
+    from { opacity: 0; transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal-card { animation: none; }
+}
+
+.alert-item:last-child,
+.action-items li:last-child {
+    border-bottom: none;
+}
+
+a.btn-primary {
+    padding: 7px 14px;
+    border-radius: var(--radius);
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 20px;
+}
+
+button > .bi,
+.btn-primary > .bi {
+    margin-right: 4px;
+}
+
+/* every status label is the same small pill, whatever it describes */
+.risk-badge.compact,
+td .risk-badge,
+.attendance-status,
+.grade-badge,
+.status,
+.chip,
+.alert-item .risk-badge {
+    display: inline-block;
+    margin: 0;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 18px;
+    white-space: nowrap;
+}
+
+.record-filters select,
+.report-filters select {
+    max-width: 100%;
+}
+
+.report-filters .table-search {
+    flex: 1 1 280px;
+    margin: 0;
+}
+
+.table-search input,
+.record-filters select,
+.report-filters select {
+    height: 36px;
+}
+
+.record-filters select,
+.report-filters select {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* row buttons are compact so wide tables keep their actions in view */
+td button {
+    padding: 4px 11px;
+    font-size: 13px;
+}
+
+.students-table th,
+.students-table td {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.count-note {
+    white-space: nowrap;
+}
+
+.card > .bulk-step:first-child,
+.card > label.bulk-step:first-child {
+    margin-top: 0;
+}
+
+/* narrow panels: these forms read top to bottom */
+.prediction-card > form,
+form.feedback-box {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.prediction-card > form > button,
+form.feedback-box > button {
+    align-self: flex-start;
+}
+
+.prediction-card > form > label,
+.prediction-card > form > p {
+    margin-bottom: 0;
+}
+
+/* marks for one student: Student and Course side by side, each under its own label */
+@media (min-width: 701px) {
+    .add-marks-form form > label:nth-of-type(1) { grid-area: 1 / 1; }
+    .add-marks-form form > select:nth-of-type(1) { grid-area: 2 / 1; }
+    .add-marks-form form > label:nth-of-type(2) { grid-area: 1 / 2; }
+    .add-marks-form form > select:nth-of-type(2) { grid-area: 2 / 2; }
+
+    .add-marks-form form > label {
+        align-self: end;
+        margin-bottom: -11px;
+    }
+}
+
+/* add / edit forms written as label, field, label, field: keep each label beside its field */
+.add-student-form form,
+.add-teacher-form form,
+.add-course-form form {
+    grid-template-columns: 160px minmax(0, 440px);
+    align-items: start;
+    gap: 10px 16px;
+}
+
+.add-student-form form > label,
+.add-teacher-form form > label,
+.add-course-form form > label {
+    margin: 0;
+    padding-top: 9px;
+}
+
+.add-course-form form > label:has(> input[type="checkbox"]),
+.add-student-form .form-actions,
+.add-teacher-form .form-actions,
+.add-course-form .form-actions {
+    grid-column: 2;
+}
+
+@media (max-width: 700px) {
+    .add-student-form form,
+    .add-teacher-form form,
+    .add-course-form form {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .add-course-form form > label:has(> input[type="checkbox"]),
+    .add-student-form .form-actions,
+    .add-teacher-form .form-actions,
+    .add-course-form .form-actions {
+        grid-column: 1;
+        margin-top: 8px;
+    }
+}
+
+@media (max-width: 700px) {
+    .page-header h1,
+    .analytics-header h1 {
+        font-size: 23px;
+    }
+
+    .record-filters select,
+    .report-filters select,
+    .bulk-select,
+    .batch-controls label,
+    .batch-controls select,
+    .batch-filter .table-search,
+    .placement-filters select,
+    .models-filters select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .whatif-compare {
+        flex-wrap: wrap;
+    }
+
+    .prediction-form-grid,
+    .prediction-details {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-backdrop {
+        padding: 10px;
+    }
+
+    .modal-card {
+        padding: 18px 16px;
+    }
+
+    .modal-card table {
+        display: block;
+        overflow-x: auto;
+    }
+}

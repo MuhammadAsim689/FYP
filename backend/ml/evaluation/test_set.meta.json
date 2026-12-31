@@ -1,0 +1,3 @@
+{
+  "description": "1000 rows held out from AI_Student_Performance_Dataset (1).csv (5000 rows) with train_test_split(test_size=0.2, random_state=42, stratified=True). Reconstructed: the original split is not stored. Row-level split (5 course rows per student), so metrics can be slightly optimistic."
+}

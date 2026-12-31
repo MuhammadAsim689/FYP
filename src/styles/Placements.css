@@ -1,0 +1,214 @@
+/* Placement module. `.placement-badge` and the summary list are also used on the student dashboard. */
+
+.placement-heading {
+    color: var(--ink);
+    margin-bottom: 18px;
+}
+
+.placement-subheading {
+    color: var(--ink);
+    margin-bottom: 4px;
+}
+
+.placement-wide {
+    grid-column: 1 / -1;
+}
+
+.placement-label {
+    display: block;
+    color: var(--ink-2);
+    font-size: 13px;
+    margin: 10px 0 6px;
+}
+
+.placement-wide textarea,
+.placement-item textarea {
+    width: 100%;
+    font: inherit;
+    resize: vertical;
+}
+
+.placement-item a {
+    color: var(--accent);
+}
+
+.placement-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.placement-actions .edit-btn {
+    margin-right: 0;
+}
+
+/* the global `form button` rule stretches buttons across the form grid */
+
+.placement-actions button {
+    margin-top: 0;
+}
+
+.placement-table {
+    overflow-x: auto;
+}
+
+.placement-table small {
+    display: block;
+    color: var(--ink-3);
+}
+
+.placement-row-actions {
+    white-space: nowrap;
+}
+
+.placement-message {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.placement-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    white-space: nowrap;
+}
+
+.placement-badge.pending {
+    background: var(--warn-bg);
+    color: var(--warn);
+}
+
+.placement-badge.shortlisted {
+    background: var(--accent-bg);
+    color: var(--accent);
+}
+
+.placement-badge.accepted,
+.placement-badge.open {
+    background: var(--good-bg);
+    color: var(--good);
+}
+
+.placement-badge.rejected {
+    background: var(--bad-bg);
+    color: var(--bad);
+}
+
+.placement-badge.closed {
+    background: var(--inset);
+    color: var(--ink-2);
+}
+
+.placement-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 14px 0;
+}
+
+.placement-filters select {
+    min-width: 220px;
+}
+
+.placement-list {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+}
+
+.placement-item {
+    min-width: 0;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+}
+
+.placement-item.eligible {
+    border-left-color: var(--good-solid);
+}
+
+.placement-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.placement-item h3 {
+    color: var(--ink);
+    font-size: 15.5px;
+}
+
+.placement-muted {
+    color: var(--ink-3);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.placement-deadline {
+    color: var(--warn);
+    font-size: 13px;
+}
+
+.placement-applied-for {
+    color: var(--ink-2);
+    margin-top: 10px;
+}
+
+.placement-text {
+    color: var(--ink);
+    line-height: 1.6;
+    margin: 10px 0;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.placement-reasons {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    color: var(--warn);
+    font-size: 14px;
+}
+
+form.placement-apply {
+    display: block;
+    margin-top: 14px;
+}
+
+.placement-apply > div {
+    margin-bottom: 12px;
+}
+
+.btn-filter.active-filter {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.placement-summary-list {
+    list-style: none;
+    margin: 12px 0;
+    padding: 0;
+}
+
+.placement-summary-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+}
+
